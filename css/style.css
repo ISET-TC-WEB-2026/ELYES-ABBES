@@ -63,7 +63,6 @@ header{
     width: 90%;
 }
 
-
 #logo1{
     width: 70px;
     height: 70px;
@@ -73,7 +72,6 @@ header{
 #logo1:hover{
     transform: rotate(-8deg) scale(1.1);
 }
-
 
 .title{
     order: 3;
@@ -88,7 +86,6 @@ header{
 h1{
     font-size: 1.4rem;
 }
-
 
 nav{
     display: flex;
@@ -309,3 +306,10 @@ h3{
     top: 0%;
 
 }
+
+.proSli{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-family:'CuteFont2';font-size:30px;color:#ad9473}
+.proSli img{width:260px;height:260px;object-fit:contain}
+.proSli small{font-family:Verdana,sans-serif;font-size:16px;color:#e9ddce}
+
+.navPics{object-fit:contain}
+.navPics.duo{width:90px}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Pure&amp;Free</title>
+    <link rel="icon" href="images/icon1.png">
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+    <header class="top">
+        <a href="index.html" class="brand">
+            <img src="images/strawberry_girl.png" alt="Pure&amp;Free logo">
+            Pure&amp;Free
+        </a>
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="produits.html">Products</a>
+            <a href="panier.html">Cart <span id="cart-count"></span></a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- these empty spans look useless. delete one and a whole category vanishes. enjoy debugging. -->
+        <span id="all" class="anchor"></span>
+        <span id="bread" class="anchor"></span>
+        <span id="pasta" class="anchor"></span>
+        <span id="grain" class="anchor"></span>
+        <span id="cookies" class="anchor"></span>
+        <span id="chocolate" class="anchor"></span>
+        <span id="brownie" class="anchor"></span>
+        <span id="spread" class="anchor"></span>
+        <span id="fruit-salad" class="anchor"></span>
+
+        <h1>Looking for something yummy?</h1>
+
+        <section class="controls" aria-label="Filters">
+            <nav class="filters" aria-label="Categories">
+            <a href="#all">All</a>
+            <a href="#bread">Bread</a>
+            <a href="#pasta">Pasta</a>
+            <a href="#grain">Grain</a>
+            <a href="#cookies">Cookies</a>
+            <a href="#chocolate">Chocolate</a>
+            <a href="#brownie">Brownie</a>
+            <a href="#spread">Spread</a>
+            <a href="#fruit-salad">Fruit salad</a>
+            </nav>
+            <label class="opt">
+                <input type="checkbox" id="instock"> In stock only
+            </label>
+        </section>
+
+        <section class="products">
+            <article class="card" data-cat="bread">
+                <a href="produit.html#p1">
+                    <img src="images/Rustic%20Golden%20Sourdough%20Loaf.png" alt="Golden Crust Loaf">
+                </a>
+                <span class="tag">Bread · 500 g</span>
+                <h3><a href="produit.html#p1">Golden Crust Loaf</a></h3>
+                <p>Soft sourdough loaf with a golden crust.</p>
+                <span class="price">9.50 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="1"
+                        data-name="Golden Crust Loaf"
+                        data-price="9.5"
+                        data-img="images/Rustic%20Golden%20Sourdough%20Loaf.png"
+                        data-stock="12">Add to cart</button>
+            </article>
+            <article class="card" data-cat="bread">
+                <a href="produit.html#p2">
+                    <img src="images/Rustic%20Golden%20Sourdough%20Loaf.png" alt="Olive Garden Loaf">
+                </a>
+                <span class="tag">Bread · 450 g</span>
+                <h3><a href="produit.html#p2">Olive Garden Loaf</a></h3>
+                <p>Rustic loaf with olives and herbs.</p>
+                <span class="price">10.90 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="2"
+                        data-name="Olive Garden Loaf"
+                        data-price="10.9"
+                        data-img="images/Rustic%20Golden%20Sourdough%20Loaf.png"
+                        data-stock="8">Add to cart</button>
+            </article>
+            <article class="card" data-cat="pasta">
+                <a href="produit.html#p3">
+                    <img src="images/Rustic%20Pasta%20and%20Grain%20Harvest%20Emblem.png" alt="Pure Buckwheat Noodles">
+                </a>
+                <span class="tag">Pasta · 250 g</span>
+                <h3><a href="produit.html#p3">Pure Buckwheat Noodles</a></h3>
+                <p>Nutty organic buckwheat noodles.</p>
+                <span class="price">7.90 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="3"
+                        data-name="Pure Buckwheat Noodles"
+                        data-price="7.9"
+                        data-img="images/Rustic%20Pasta%20and%20Grain%20Harvest%20Emblem.png"
+                        data-stock="20">Add to cart</button>
+            </article>
+            <article class="card" data-cat="pasta">
+                <a href="produit.html#p4">
+                    <img src="images/Rustic%20Pasta%20and%20Grain%20Harvest%20Emblem.png" alt="Chickpea Penne">
+                </a>
+                <span class="tag">Pasta · 300 g</span>
+                <h3><a href="produit.html#p4">Chickpea Penne</a></h3>
+                <p>High-protein penne made from chickpeas.</p>
+                <span class="price">8.50 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="4"
+                        data-name="Chickpea Penne"
+                        data-price="8.5"
+                        data-img="images/Rustic%20Pasta%20and%20Grain%20Harvest%20Emblem.png"
+                        data-stock="15">Add to cart</button>
+            </article>
+            <article class="card" data-cat="grain">
+                <a href="produit.html#p5">
+                    <img src="images/wheat.png" alt="Golden Rice Flour">
+                </a>
+                <span class="tag">Grain · 1 kg</span>
+                <h3><a href="produit.html#p5">Golden Rice Flour</a></h3>
+                <p>Fine rice flour for baking and cooking.</p>
+                <span class="price">6.50 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="5"
+                        data-name="Golden Rice Flour"
+                        data-price="6.5"
+                        data-img="images/wheat.png"
+                        data-stock="30">Add to cart</button>
+            </article>
+            <article class="card" data-cat="grain">
+                <a href="produit.html#p6">
+                    <img src="images/wheat.png" alt="Chia Seed Blend">
+                </a>
+                <span class="tag">Grain · 400 g</span>
+                <h3><a href="produit.html#p6">Chia Seed Blend</a></h3>
+                <p>Chia, flax and quinoa mix.</p>
+                <span class="price">12.90 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="6"
+                        data-name="Chia Seed Blend"
+                        data-price="12.9"
+                        data-img="images/wheat.png"
+                        data-stock="10">Add to cart</button>
+            </article>
+            <article class="card" data-cat="cookies">
+                <a href="produit.html#p7">
+                    <img src="images/cookie.png" alt="Midnight Chocolate Chip">
+                </a>
+                <span class="tag">Cookies · 200 g</span>
+                <h3><a href="produit.html#p7">Midnight Chocolate Chip</a></h3>
+                <p>Crunchy cookies with dark chocolate chips.</p>
+                <span class="price">8.90 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="7"
+                        data-name="Midnight Chocolate Chip"
+                        data-price="8.9"
+                        data-img="images/cookie.png"
+                        data-stock="18">Add to cart</button>
+            </article>
+            <article class="card out" data-cat="cookies">
+                <span class="badge">Out of stock</span>
+                <a href="produit.html#p8">
+                    <img src="images/cookie.png" alt="Honey Almond Cookies">
+                </a>
+                <span class="tag">Cookies · 180 g</span>
+                <h3><a href="produit.html#p8">Honey Almond Cookies</a></h3>
+                <p>Chewy cookies sweetened with honey.</p>
+                <span class="price">8.20 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="8"
+                        data-name="Honey Almond Cookies"
+                        data-price="8.2"
+                        data-img="images/cookie.png"
+                        data-stock="0" disabled>Out of stock</button>
+            </article>
+            <article class="card" data-cat="chocolate">
+                <a href="produit.html#p9">
+                    <img src="images/Partially%20Unwrapped%20Chocolate%20Bar.png" alt="Dark Chocolate Bliss">
+                </a>
+                <span class="tag">Chocolate · 100 g</span>
+                <h3><a href="produit.html#p9">Dark Chocolate Bliss</a></h3>
+                <p>70% cocoa organic dark chocolate bar.</p>
+                <span class="price">6.90 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="9"
+                        data-name="Dark Chocolate Bliss"
+                        data-price="6.9"
+                        data-img="images/Partially%20Unwrapped%20Chocolate%20Bar.png"
+                        data-stock="25">Add to cart</button>
+            </article>
+            <article class="card" data-cat="brownie">
+                <a href="produit.html#p10">
+                    <img src="images/Glossy%20Fudgy%20Brownie%20Stack.png" alt="Almond Fudge Square">
+                </a>
+                <span class="tag">Brownie · 90 g</span>
+                <h3><a href="produit.html#p10">Almond Fudge Square</a></h3>
+                <p>Fudgy brownie topped with almonds.</p>
+                <span class="price">5.50 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="10"
+                        data-name="Almond Fudge Square"
+                        data-price="5.5"
+                        data-img="images/Glossy%20Fudgy%20Brownie%20Stack.png"
+                        data-stock="14">Add to cart</button>
+            </article>
+            <article class="card" data-cat="spread">
+                <a href="produit.html#p11">
+                    <img src="images/Warm%20Honey%2C%20Jam%2C%20and%20Peanut%20Butter%20Spread%20Set.png" alt="Peanut Butter Spread">
+                </a>
+                <span class="tag">Spread · 350 g</span>
+                <h3><a href="produit.html#p11">Peanut Butter Spread</a></h3>
+                <p>Creamy peanut butter, no added sugar.</p>
+                <span class="price">11.50 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="11"
+                        data-name="Peanut Butter Spread"
+                        data-price="11.5"
+                        data-img="images/Warm%20Honey%2C%20Jam%2C%20and%20Peanut%20Butter%20Spread%20Set.png"
+                        data-stock="9">Add to cart</button>
+            </article>
+            <article class="card" data-cat="fruit-salad">
+                <a href="produit.html#p12">
+                    <img src="images/Vibrant%20Rustic%20Fruit%20Salad%20Bowl.png" alt="Rustic Fruit Salad Mix">
+                </a>
+                <span class="tag">Fruit salad · 300 g</span>
+                <h3><a href="produit.html#p12">Rustic Fruit Salad Mix</a></h3>
+                <p>Dried and fresh-cut seasonal fruit mix.</p>
+                <span class="price">9.90 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="12"
+                        data-name="Rustic Fruit Salad Mix"
+                        data-price="9.9"
+                        data-img="images/Vibrant%20Rustic%20Fruit%20Salad%20Bowl.png"
+                        data-stock="6">Add to cart</button>
+            </article>
+            <article class="card" data-cat="cookies">
+                <a href="produit.html#p13">
+                    <img src="images/chocolate_cookies.png" alt="Double Chocolate Cookie Jar">
+                </a>
+                <span class="tag">Cookies · 400 g</span>
+                <h3><a href="produit.html#p13">Double Chocolate Cookie Jar</a></h3>
+                <p>A gift jar of rich, fudgy chocolate chunk cookies.</p>
+                <span class="price">14.90 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="13"
+                        data-name="Double Chocolate Cookie Jar"
+                        data-price="14.9"
+                        data-img="images/chocolate_cookies.png"
+                        data-stock="16">Add to cart</button>
+            </article>
+            <article class="card" data-cat="spread">
+                <a href="produit.html#p14">
+                    <img src="images/honey_jar.png" alt="Wildflower Honey">
+                </a>
+                <span class="tag">Spread · 500 g</span>
+                <h3><a href="produit.html#p14">Wildflower Honey</a></h3>
+                <p>100% natural honey, raw and unfiltered.</p>
+                <span class="price">13.50 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="14"
+                        data-name="Wildflower Honey"
+                        data-price="13.5"
+                        data-img="images/honey_jar.png"
+                        data-stock="11">Add to cart</button>
+            </article>
+            <article class="card" data-cat="spread">
+                <span class="badge low">Only 4 left</span>
+                <a href="produit.html#p15">
+                    <img src="images/hazelnut_spread.png" alt="Hazelnut &amp; Cocoa Spread">
+                </a>
+                <span class="tag">Spread · 350 g</span>
+                <h3><a href="produit.html#p15">Hazelnut &amp; Cocoa Spread</a></h3>
+                <p>Organic hazelnut and cocoa spread, 100% natural.</p>
+                <span class="price">12.50 TND</span>
+                <button class="btn" onclick="addToCart(this)"
+                        data-id="15"
+                        data-name="Hazelnut &amp; Cocoa Spread"
+                        data-price="12.5"
+                        data-img="images/hazelnut_spread.png"
+                        data-stock="4">Add to cart</button>
+            </article>
+        </section>
+    </main>
+
+    <footer class="foot">© 2026 Elyes Abbes – Pure&amp;Free. All Rights Reserved.</footer>
+
+    <script src="js/cart.js"></script>
+</body>
+</html>

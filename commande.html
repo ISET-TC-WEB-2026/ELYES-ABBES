@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Pure&amp;Free</title>
+<link rel="icon" href="images/icon1.png">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+<header class="top"><a href="index.html" class="brand"><img src="images/strawberry_girl.png" alt="Pure&amp;Free logo">Pure&amp;Free</a><nav aria-label="Main"><a href="index.html">Home</a><a href="produits.html">Products</a><a href="panier.html">Cart <span id="cart-count"></span></a></nav></header>
+<main>
+<h1>Checkout</h1>
+<div class="order-wrap" id="wrap">
+<form class="order" id="form" onchange="drawSummary()" action="confirmation.html" method="get">
+<fieldset><legend>Your details</legend>
+<label for="name">First and last name</label><input id="name" name="name" autocomplete="name" required pattern="\S{2,}(\s+\S{2,})+" title="Enter your first and last name">
+<label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required>
+<!-- the pattern below is a regex. nobody understands regex. not even the person who wrote it. -->
+<label for="phone">Phone</label><input id="phone" type="tel" name="phone" required pattern="(\+216)?\s?\d{2}\s?\d{3}\s?\d{3}" title="8-digit phone number, e.g. 22 123 456" placeholder="e.g. 22 123 456">
+<label for="address">Delivery address</label><textarea id="address" name="address" rows="3" required minlength="10"></textarea>
+</fieldset>
+<fieldset><legend>Delivery mode</legend>
+<label class="opt"><input type="radio" name="delivery" value="7" checked> Standard (3-5 days) – 7.00 TND (free from 100 TND)</label>
+<label class="opt"><input type="radio" name="delivery" value="15"> Express (24h) – 15.00 TND</label>
+<label class="opt"><input type="radio" name="delivery" value="0"> Store pickup – free</label>
+</fieldset>
+<fieldset><legend>Payment (demo only)</legend>
+<label class="opt"><input type="radio" name="pay" value="card" checked> Credit card (fake)</label>
+<label class="opt"><input type="radio" name="pay" value="cash"> Cash on delivery</label>
+<label class="opt"><input type="radio" name="pay" value="transfer"> Bank transfer</label>
+</fieldset>
+<button class="btn" type="submit">Confirm order</button>
+</form>
+<aside class="summary" id="sum"></aside>
+</div>
+</main>
+<footer class="foot">© 2026 Elyes Abbes – Pure&amp;Free. All Rights Reserved.</footer>
+<script src="js/cart.js"></script>
+</body>
+</html>

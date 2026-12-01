@@ -1,0 +1,83 @@
+
+:root{--brown:#3b2f2a;--cream:#e9ddce;--accent:#d9783b;--tan:#ad9473}
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:var(--cream);color:var(--brown)}
+img{max-width:100%}
+a{color:inherit}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 4%;background:var(--brown);color:var(--cream);position:sticky;top:0;z-index:10}
+header.top img{width:50px;height:50px}
+header.top nav{display:flex;gap:16px;flex-wrap:wrap}
+header.top a{text-decoration:none}
+header.top a:hover{color:var(--accent)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:bold}
+#cart-count{background:var(--accent);color:#fff;border-radius:20px;padding:0 8px;font-size:.8rem}
+#cart-count:empty{display:none}
+main{padding:20px 4% 80px;max-width:1200px;margin:auto}
+h1{font-size:1.6rem}
+.controls{display:grid;gap:10px;margin-bottom:20px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{padding:10px;border:2px solid var(--tan);border-radius:12px;background:#fff;width:100%}
+.btn{background:var(--brown);color:var(--cream);border:0;border-radius:25px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;transition:.2s}
+.btn:hover{background:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.danger{background:#a33}
+.products{display:grid;grid-template-columns:1fr;gap:20px}
+.card{background:#fff;border-radius:25px;padding:15px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.card img{height:180px;object-fit:contain}
+.card h3{margin:0;font-size:1.1rem}
+.card h3 a{text-decoration:none}
+.price{font-weight:bold;color:var(--accent);font-size:1.2rem}
+.tag{font-size:.8rem;color:var(--tan)}
+.card p{margin:0;flex:1;font-size:.9rem}
+.detail{display:grid;gap:25px;background:#fff;border-radius:30px;padding:20px}
+.detail img{max-height:350px;margin:auto;display:block}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 15px}
+.detail dt{font-weight:bold}
+.detail dd{margin:0}
+.qty{width:80px;display:inline-block}
+.cart-row{display:grid;grid-template-columns:70px 1fr;gap:5px 12px;align-items:center;background:#fff;border-radius:20px;padding:12px;margin-bottom:12px}
+.cart-row img{width:70px;height:70px;object-fit:contain;grid-row:span 3}
+.summary{background:var(--brown);color:var(--cream);border-radius:25px;padding:20px;margin-top:20px}
+.summary p{display:flex;justify-content:space-between;margin:6px 0}
+.summary .total{font-size:1.3rem;font-weight:bold;border-top:1px solid var(--tan);padding-top:8px}
+form.order{display:grid;gap:14px}
+fieldset{border:2px solid var(--tan);border-radius:15px}
+label{display:block;font-weight:bold;margin-bottom:4px}
+.opt{display:flex;gap:8px;align-items:center;font-weight:normal}
+.opt input{width:auto}
+.err{color:#b02a2a;font-size:.85rem;min-height:1em;display:block}
+input.bad,select.bad,textarea.bad{border-color:#b02a2a}
+.empty,.ok{text-align:center;padding:40px 10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;padding:10px 20px;border-radius:25px;z-index:99}
+footer.foot{text-align:center;font-style:italic;padding:15px;background:var(--brown);color:var(--cream)}
+@media(min-width:600px){.products{grid-template-columns:repeat(2,1fr)}.cart-row{grid-template-columns:80px 2fr 1fr 1fr auto}.cart-row img{grid-row:auto}}
+@media(min-width:900px){.products{grid-template-columns:repeat(4,1fr)}.detail{grid-template-columns:1fr 1fr;padding:35px}h1{font-size:2.2rem}.order-wrap{display:grid;grid-template-columns:2fr 1fr;gap:25px;align-items:start}.summary{margin-top:0}}
+
+.card{position:relative}
+.badge{position:absolute;top:12px;left:12px;background:#a33;color:#fff;font-size:.8rem;font-weight:bold;padding:4px 12px;border-radius:20px;z-index:1}
+.badge.low{background:var(--accent)}
+.card.out img{filter:grayscale(1);opacity:.5}
+.card.out .price{color:var(--tan);text-decoration:line-through}
+.outtxt{color:#a33;font-weight:bold}
+
+.anchor{position:absolute;top:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters a{background:var(--brown);color:var(--cream);padding:6px 14px;border-radius:20px;text-decoration:none;font-size:.9rem}
+.filters a:hover{background:var(--accent)}
+.controls{display:flex;flex-direction:column;gap:12px}
+/* :has() is black magic. touch it and the filters die. you have been warned. */
+main:has(#instock:checked) .card.out{display:none}
+main:has(#bread:target) .card:not([data-cat="bread"]){display:none}
+main:has(#pasta:target) .card:not([data-cat="pasta"]){display:none}
+main:has(#grain:target) .card:not([data-cat="grain"]){display:none}
+main:has(#cookies:target) .card:not([data-cat="cookies"]){display:none}
+main:has(#chocolate:target) .card:not([data-cat="chocolate"]){display:none}
+main:has(#brownie:target) .card:not([data-cat="brownie"]){display:none}
+main:has(#spread:target) .card:not([data-cat="spread"]){display:none}
+main:has(#fruit-salad:target) .card:not([data-cat="fruit-salad"]){display:none}
+
+/* :target = show whichever product is in the URL. no JS. yes, really. witchcraft. */
+.prod{display:none}
+.prod:target{display:grid}
+main:not(:has(.prod:target)) #p1{display:grid}
+input:user-invalid,textarea:user-invalid{border-color:#b02a2a}
