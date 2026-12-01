@@ -159,7 +159,7 @@ h3{
 }
 @font-face {
     font-family: 'CuteFont2';
-    src: url('Fonts/matcha_world/Matcha\ World.otf');
+    src: url('../Fonts/matcha_world/Matcha\ World.otf');
 }
 @font-face {
     font-family: 'Ames';
@@ -278,5 +278,34 @@ h3{
     font-style: italic;
 }
 .navP{
-    
+    right:0;
+    z-index: 2;
+    height: fit-content;
+    width: fit-content;
+    position: relative;
+    padding: 50px;
+    background-color: #3b2f2a;
+    display: grid    ;
+    border-radius: 50px  ;
+}
+#pros{
+    margin-top: 200px;
+    justify-content: left;
+    display: flex;
+}
+#frame{
+    position: relative;
+    right: -1%;
+    background-color: #6b615c;
+    width: 80%;
+    height: auto;
+    border-radius: 45px;
+    z-index: 1;
+
+}
+#brows{
+    z-index: 3;
+    right: 0;
+    top: 0%;
+
 }
